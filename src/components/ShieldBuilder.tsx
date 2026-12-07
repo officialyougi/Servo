@@ -235,7 +235,7 @@ export default function ShieldBuilder({
               </div>
               <div>
                 <div className="text-faint">Market odds</div>
-                <div className="num text-[14px] text-ink">{fmtPct(quote.price, 0)}</div>
+                <div className="num text-[14px] text-ink">{quote.price < 0.01 ? "<1%" : fmtPct(quote.price, 0)}</div>
               </div>
             </div>
           </div>
