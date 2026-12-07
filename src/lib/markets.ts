@@ -133,7 +133,7 @@ export function buildTouchEvent(
 export function pickCurrentEvents(
   events: TouchEvent[],
   nowSec: number,
-  minLeadSeconds = 30 * 60,
+  minLeadSeconds = 4 * 60 * 60,
 ): Partial<Record<Timeframe, TouchEvent>> {
   const out: Partial<Record<Timeframe, TouchEvent>> = {};
   for (const ev of events) {

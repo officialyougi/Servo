@@ -73,6 +73,19 @@ describe("parsing", () => {
     expect(picked.day).toBeUndefined(); // already closed
     expect(picked.month?.eventId).toBe("b");
   });
+
+  it("skips events that close within 4 hours", () => {
+    const mk = (id: string, title: string, close: string) =>
+      buildTouchEvent("SOL", { eventId: id, metadata: { title, closeTime: close } }, SOL_DEC)!;
+    const evs = [
+      mk("w", "What price will Solana hit November 30-December 6?", "2026-12-07T05:00:00Z"),
+      mk("d", "What price will Solana hit on December 6?", "2026-12-07T05:00:00Z"),
+    ];
+    const now = Date.parse("2026-12-07T02:30:00Z") / 1000; // 2.5h before close
+    const picked = pickCurrentEvents(evs, now);
+    expect(picked.week).toBeUndefined();
+    expect(picked.day).toBeUndefined();
+  });
 });
 
 describe("shield engine", () => {
